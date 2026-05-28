@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* HSL Colors */
+  --primary-h: 174;
+  --primary-s: 32%;
+  --primary-l: 50%;
+  
+  --primary-400: hsl(var(--primary-h), var(--primary-s), var(--primary-l));
+  --primary-500: hsl(var(--primary-h), var(--primary-s), calc(var(--primary-l) - 10%));
+  --primary-100: hsl(var(--primary-h), var(--primary-s), 95%);
+  --primary-50: hsl(var(--primary-h), var(--primary-s), 98%);
+
+  --secondary-h: 215;
+  --secondary-s: 25%;
+  --secondary-l: 27%;
+  
+  --secondary-500: hsl(var(--secondary-h), var(--secondary-s), var(--secondary-l));
+  --secondary-900: hsl(var(--secondary-h), var(--secondary-s), 10%);
+
+  --font-inter: 'Inter', sans-serif;
+  --font-playfair: 'Playfair Display', serif;
+}
+
+@layer base {
+  body {
+    @apply antialiased text-gray-900 bg-[#FDFCFA];
+    font-family: var(--font-inter);
+  }
+  
+  h1, h2, h3, h4, .font-serif {
+    font-family: var(--font-playfair);
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-8 py-4 bg-primary-400 text-white font-semibold rounded-2xl shadow-xl shadow-primary-400/20 hover:bg-primary-500 transition-all duration-300 transform hover:-translate-y-1 active:scale-95;
+  }
+  
+  .btn-outline {
+    @apply px-8 py-4 border-2 border-primary-400 text-primary-400 font-semibold rounded-2xl hover:bg-primary-50 transition-all duration-300 active:scale-95;
+  }
+  
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-xl border border-white/40 shadow-2xl rounded-[2.5rem];
+  }
+  
+  .section-title {
+    @apply text-5xl md:text-6xl mb-8 text-secondary-500 font-bold leading-tight;
+  }
+
+  .input-field {
+    @apply w-full bg-white/50 border-2 border-gray-100 rounded-2xl px-6 py-4 focus:border-primary-400 focus:bg-white outline-none transition-all duration-300;
+  }
+}
+
+/* Custom Utilities */
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0px); }
+}
+
